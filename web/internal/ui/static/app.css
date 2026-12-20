@@ -343,14 +343,6 @@ input[type="number"].control::-webkit-inner-spin-button {
   filter: drop-shadow(0 4px 12px hsl(46 84% 62% / 0.25));
 }
 
-.preview-label {
-  color: hsl(var(--foreground));
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  max-width: 140px;
-}
-
 .preview-empty {
   width: 96px;
   height: 96px;

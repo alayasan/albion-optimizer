@@ -38,7 +38,7 @@ web/
 ├── .air.toml                     # live-reload config (air)
 ├── internal/crafting/            # domain: items, recipes, names, form state
 │   ├── data/items.json           # curated craftable gear, highest tier only
-│   ├── data/recipes.json         # base -> tier -> enchant -> ingredients
+│   ├── data/recipes.json         # generated recipe book
 │   ├── data/names.json           # item id -> EN-US label
 │   └── data/gen/                 # regenerates recipes/names from ao-bin-dumps
 ├── internal/market/              # Albion Online Data Project API client
@@ -111,9 +111,9 @@ because it walks the curated `items.json` list rather than the dump:
    Only the highest tier goes in; tiers 4–8 and enchants 0–4 are expanded by
    the generator.
 
-2. Run `go generate ./internal/crafting` and confirm the new base appears in
-   `recipes.json` (all 25 tier/enchant variants) and its ingredient names in
-   `names.json`.
+2. Run `go generate ./internal/crafting` and confirm the new base is in
+   `recipes.json` and its plan covers all 25 tier/enchant variants, with its
+   ingredient names in `names.json`.
 
 Note that artefact crafting itself (e.g. `50× Fire Dragon Scales → Dragonhide
 Padding`) is *not* modelled: artefacts are ingredients, not curated entries,

@@ -23,14 +23,14 @@ func TestNameResolvesEnchantDecoration(t *testing.T) {
 }
 
 func TestNamesCoverEveryRecipeIngredient(t *testing.T) {
-	for base, tiers := range recipes {
-		for tier, levels := range tiers {
-			for enchant, ingredients := range levels {
-				for _, ingredient := range ingredients {
-					if _, ok := names[nameKey(ingredient.ItemID)]; !ok {
-						t.Errorf("%s T%d@%d ingredient %s has no label; regenerate data/names.json",
-							base, tier, enchant, ingredient.ItemID)
-					}
+	// Every ingredient any plan can derive must carry a label, including the
+	// tier and enchant variants recipes.json no longer stores.
+	for base := range recipes {
+		for _, plan := range Plans(base) {
+			for _, ingredient := range plan.Ingredients {
+				if _, ok := names[nameKey(ingredient.ItemID)]; !ok {
+					t.Errorf("%s T%d@%d ingredient %s has no label; regenerate data/names.json",
+						base, plan.Tier, plan.Enchant, ingredient.ItemID)
 				}
 			}
 		}

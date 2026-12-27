@@ -2,6 +2,7 @@ package crafting
 
 import (
 	"fmt"
+	"reflect"
 	"testing"
 )
 
@@ -165,6 +166,74 @@ func TestDragonslayerRecipeShape(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestRecipeExceptions(t *testing.T) {
+	// The template format's exceptions, pinned so a future refactor cannot
+	// quietly flatten them: a suffix-placed tier with counts that grow with
+	// the output tier, an ingredient tier on a ladder, and a base whose
+	// ingredient tier never moves at all.
+	cases := []struct {
+		name    string
+		base    string
+		tier    int
+		enchant int
+		want    []Ingredient
+	}{
+		{
+			name:    "royal sigil keeps its tier at the end",
+			base:    "ARMOR_CLOTH_ROYAL",
+			tier:    6,
+			enchant: 0,
+			want: []Ingredient{
+				{ItemID: "T6_ARMOR_CLOTH_SET1", Count: 1},
+				{ItemID: "QUESTITEM_TOKEN_ROYAL_T6", Count: 16},
+			},
+		},
+		{
+			name:    "shapeshifter artefact sits below the output tier",
+			base:    "2H_SHAPESHIFTER_SET1",
+			tier:    4,
+			enchant: 0,
+			want: []Ingredient{
+				{ItemID: "T4_PLANKS", Count: 20},
+				{ItemID: "T4_LEATHER", Count: 12},
+				{ItemID: "T3_ALCHEMY_RARE_PANTHER", Count: 2},
+			},
+		},
+		{
+			name:    "skillbook stays at tier 4",
+			base:    "BAG_INSIGHT",
+			tier:    8,
+			enchant: 0,
+			want: []Ingredient{
+				{ItemID: "T8_CLOTH", Count: 8},
+				{ItemID: "T8_LEATHER", Count: 8},
+				{ItemID: "T4_SKILLBOOK_STANDARD", Count: 1},
+			},
+		},
+	}
+	for _, tc := range cases {
+		got, ok := Recipe(tc.base, tc.tier, tc.enchant)
+		if !ok {
+			t.Fatalf("Recipe(%s, %d, %d) missing", tc.base, tc.tier, tc.enchant)
+		}
+		if !reflect.DeepEqual(got, tc.want) {
+			t.Errorf("%s: Recipe(%s, %d, %d) = %+v, want %+v",
+				tc.name, tc.base, tc.tier, tc.enchant, got, tc.want)
+		}
+	}
+}
+
+func TestSiegeBannerHasNoEnchantedVariants(t *testing.T) {
+	// The dump defines no enchanted SIEGE_BANNER, so the book stores an
+	// enchant list instead of the usual five levels.
+	if _, ok := Recipe("SIEGE_BANNER", 4, 1); ok {
+		t.Error("expected no enchanted SIEGE_BANNER recipe")
+	}
+	if got := len(Plans("SIEGE_BANNER")); got != len(PlanTiers) {
+		t.Errorf("SIEGE_BANNER plans = %d, want %d (enchant 0 at every tier)", got, len(PlanTiers))
 	}
 }
 

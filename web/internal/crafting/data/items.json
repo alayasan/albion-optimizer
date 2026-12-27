@@ -315,6 +315,21 @@
         "label": "Double Bladed Staff"
     },
     {
+        "uniqueName": "T8_HEAD_LEATHER_DRAGON",
+        "baseUniqueName": "HEAD_LEATHER_DRAGON",
+        "label": "Dragonslayer Hood"
+    },
+    {
+        "uniqueName": "T8_ARMOR_LEATHER_DRAGON",
+        "baseUniqueName": "ARMOR_LEATHER_DRAGON",
+        "label": "Dragonslayer Jacket"
+    },
+    {
+        "uniqueName": "T8_SHOES_LEATHER_DRAGON",
+        "baseUniqueName": "SHOES_LEATHER_DRAGON",
+        "label": "Dragonslayer Shoes"
+    },
+    {
         "uniqueName": "T8_MAIN_MACE_CRYSTAL",
         "baseUniqueName": "MAIN_MACE_CRYSTAL",
         "label": "Dreadstorm Monarch"

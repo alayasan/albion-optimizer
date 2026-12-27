@@ -35953,6 +35953,268 @@
       ]
     }
   },
+  "ARMOR_LEATHER_DRAGON": {
+    "4": {
+      "0": [
+        {
+          "count": 16,
+          "item": "T4_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 16,
+          "item": "T4_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 16,
+          "item": "T4_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 16,
+          "item": "T4_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 16,
+          "item": "T4_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "5": {
+      "0": [
+        {
+          "count": 16,
+          "item": "T5_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 16,
+          "item": "T5_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 16,
+          "item": "T5_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 16,
+          "item": "T5_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 16,
+          "item": "T5_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "6": {
+      "0": [
+        {
+          "count": 16,
+          "item": "T6_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 16,
+          "item": "T6_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 16,
+          "item": "T6_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 16,
+          "item": "T6_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 16,
+          "item": "T6_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "7": {
+      "0": [
+        {
+          "count": 16,
+          "item": "T7_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 16,
+          "item": "T7_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 16,
+          "item": "T7_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 16,
+          "item": "T7_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 16,
+          "item": "T7_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "8": {
+      "0": [
+        {
+          "count": 16,
+          "item": "T8_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 16,
+          "item": "T8_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 16,
+          "item": "T8_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 16,
+          "item": "T8_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 16,
+          "item": "T8_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_ARMOR_LEATHER_DRAGON"
+        }
+      ]
+    }
+  },
   "ARMOR_LEATHER_FEY": {
     "4": {
       "0": [
@@ -45553,6 +45815,268 @@
         {
           "count": 1,
           "item": "T8_ARTEFACT_HEAD_LEATHER_AVALON"
+        }
+      ]
+    }
+  },
+  "HEAD_LEATHER_DRAGON": {
+    "4": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "5": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "6": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "7": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "8": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_HEAD_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_HEAD_LEATHER_DRAGON"
         }
       ]
     }
@@ -69823,6 +70347,268 @@
         {
           "count": 1,
           "item": "T8_ARTEFACT_SHOES_LEATHER_AVALON"
+        }
+      ]
+    }
+  },
+  "SHOES_LEATHER_DRAGON": {
+    "4": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T4_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T4_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "5": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T5_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T5_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "6": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T6_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T6_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "7": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T7_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T7_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ]
+    },
+    "8": {
+      "0": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "1": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL1"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "2": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL2"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "3": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL3"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_SHOES_LEATHER_DRAGON"
+        }
+      ],
+      "4": [
+        {
+          "count": 8,
+          "item": "T8_LEATHER_LEVEL4"
+        },
+        {
+          "count": 1,
+          "item": "T8_ARTEFACT_SHOES_LEATHER_DRAGON"
         }
       ]
     }

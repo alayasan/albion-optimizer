@@ -92,6 +92,33 @@ go generate ./internal/crafting
 This rewrites `recipes.json` and `names.json`. `items.json` is the hand-picked
 gear list and is never written by the generator.
 
+**Adding a craftable item** (e.g. a new armour set) is a two-step process —
+regenerating alone changes nothing for items the generator has never seen,
+because it walks the curated `items.json` list rather than the dump:
+
+1. Add one entry per piece to `data/items.json` (sorted by `label`), taking
+   `uniqueName`/`baseUniqueName` from the ao-bin-dumps `items.json` and the
+   `label` from `formatted/items.json`:
+
+   ```json
+   {
+     "uniqueName": "T8_ARMOR_LEATHER_DRAGON",
+     "baseUniqueName": "ARMOR_LEATHER_DRAGON",
+     "label": "Dragonslayer Jacket"
+   }
+   ```
+
+   Only the highest tier goes in; tiers 4–8 and enchants 0–4 are expanded by
+   the generator.
+
+2. Run `go generate ./internal/crafting` and confirm the new base appears in
+   `recipes.json` (all 25 tier/enchant variants) and its ingredient names in
+   `names.json`.
+
+Note that artefact crafting itself (e.g. `50× Fire Dragon Scales → Dragonhide
+Padding`) is *not* modelled: artefacts are ingredients, not curated entries,
+so that whole chain sits outside the recipe book by design.
+
 ## Notes
 
 - Item art is loaded from `render.albiononline.com`.

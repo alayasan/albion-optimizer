@@ -16,6 +16,7 @@ dist-ssr
 # Go
 web/bin/
 web/web
+web/tmp/
 *.exe
 *.test
 *.out

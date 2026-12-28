@@ -14,9 +14,14 @@
 //
 // Two files are written next to the embedded data:
 //
-//	recipes.json  base -> tier -> enchant -> [{item, count}]
+//	recipes.json  base -> recipe template; tiers, enchants, count changes and
+//	              the _LEVEL decoration are derived from one reference recipe
+//	              at lookup time (see the recipebook package)
 //	names.json    ingredient item id -> EN-US label, sizes collapsed to the
 //	              tiered id (T4_METALBAR_LEVEL4 -> T4_METALBAR)
+//
+// The written recipes file is read back and expanded; every variant must
+// match the book built from the dump or the run fails.
 //
 // items.json (the curated craftable list) is read, never written: it carries
 // the hand-picked subset of gear the calculator offers.
@@ -29,14 +34,14 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
+
+	"github.com/alayasan/albion-optimizer/web/internal/crafting/recipebook"
 )
 
 const (
-	minTier      = 4
-	maxTier      = 8
-	maxEnchant   = 4
 	recipesFile  = "recipes.json"
 	namesFile    = "names.json"
 	itemsFile    = "items.json"
@@ -45,13 +50,6 @@ const (
 
 // levelSuffix is the enchant decoration on refined materials.
 var levelSuffix = regexp.MustCompile(`_LEVEL\d+$`)
-
-// ingredient is one recipe line. Field order matters: it keeps the generated
-// JSON stable against the previous exporter.
-type ingredient struct {
-	Count  int    `json:"count"`
-	ItemID string `json:"item"`
-}
 
 type item struct {
 	UniqueName     string `json:"uniqueName"`
@@ -89,7 +87,15 @@ func run(fullPath, formattedPath, dir string) error {
 	}
 
 	recipes, used := buildRecipes(items, nodes)
-	if err := writeJSON(filepath.Join(dir, recipesFile), recipes); err != nil {
+	book, err := recipebook.Encode(recipes)
+	if err != nil {
+		return fmt.Errorf("encode recipes: %w", err)
+	}
+	recipesPath := filepath.Join(dir, recipesFile)
+	if err := writeJSON(recipesPath, book); err != nil {
+		return err
+	}
+	if err := verifyRoundTrip(recipesPath, recipes); err != nil {
 		return err
 	}
 
@@ -210,10 +216,55 @@ func readLabels(path string) (map[string]string, error) {
 	return labels, nil
 }
 
-// buildRecipes resolves the ingredient list of every tier/enchant variant of
+// verifyRoundTrip re-reads the recipes file just written, expands every
+// variant it claims to describe and compares the result with the book built
+// from the dump, then checks the other direction: nothing the template
+// expands to may be absent from the dump. A derivation rule that drifted
+// from the data fails here instead of quietly pricing the wrong item.
+func verifyRoundTrip(path string, want recipebook.Full) error {
+	var written recipebook.Book
+	if err := readJSON(path, &written); err != nil {
+		return err
+	}
+
+	for base, tiers := range want {
+		if _, ok := written[base]; !ok {
+			return fmt.Errorf("round trip: %s missing from %s", base, path)
+		}
+		for tier, levels := range tiers {
+			for enchant, wantLines := range levels {
+				got, ok := recipebook.Expand(written, base, tier, enchant)
+				if !ok {
+					return fmt.Errorf("round trip: %s T%d enchant %d does not expand", base, tier, enchant)
+				}
+				if !slices.Equal(got, wantLines) {
+					return fmt.Errorf("round trip: %s T%d enchant %d = %+v, want %+v",
+						base, tier, enchant, got, wantLines)
+				}
+			}
+		}
+	}
+
+	for base := range written {
+		for tier := recipebook.MinTier; tier <= recipebook.MaxTier; tier++ {
+			for enchant := recipebook.MinEnchant; enchant <= recipebook.MaxEnchant; enchant++ {
+				if _, ok := recipebook.Expand(written, base, tier, enchant); !ok {
+					continue
+				}
+				if _, exists := want[base][tier][enchant]; !exists {
+					return fmt.Errorf("round trip: %s T%d enchant %d expands but is not in the dump",
+						base, tier, enchant)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// buildRecipes resolves the ingredient list of every tier and enchant variant of
 // every craftable base item and returns the book plus every ingredient id it
 // referenced.
-func buildRecipes(items []item, nodes map[string][]map[string]any) (map[string]map[string]map[string][]ingredient, map[string]bool) {
+func buildRecipes(items []item, nodes map[string][]map[string]any) (recipebook.Full, map[string]bool) {
 	bases := make(map[string]bool)
 	for _, item := range items {
 		bases[item.BaseUniqueName] = true
@@ -224,29 +275,29 @@ func buildRecipes(items []item, nodes map[string][]map[string]any) (map[string]m
 	}
 	sort.Strings(sorted)
 
-	book := make(map[string]map[string]map[string][]ingredient, len(sorted))
+	book := make(recipebook.Full, len(sorted))
 	used := make(map[string]bool)
 
 	for _, base := range sorted {
-		tiers := make(map[string]map[string][]ingredient)
-		for tier := minTier; tier <= maxTier; tier++ {
+		tiers := make(map[int]map[int][]recipebook.Ingredient)
+		for tier := recipebook.MinTier; tier <= recipebook.MaxTier; tier++ {
 			node := bestNode(nodes[fmt.Sprintf("T%d_%s", tier, base)])
 			if node == nil {
 				continue
 			}
-			levels := make(map[string][]ingredient)
-			for enchant := 0; enchant <= maxEnchant; enchant++ {
+			levels := make(map[int][]recipebook.Ingredient)
+			for enchant := recipebook.MinEnchant; enchant <= recipebook.MaxEnchant; enchant++ {
 				lines := recipe(node, enchant)
 				if len(lines) == 0 {
 					continue
 				}
-				levels[strconv.Itoa(enchant)] = lines
+				levels[enchant] = lines
 				for _, line := range lines {
 					used[line.ItemID] = true
 				}
 			}
 			if len(levels) > 0 {
-				tiers[strconv.Itoa(tier)] = levels
+				tiers[tier] = levels
 			}
 		}
 		if len(tiers) > 0 {
@@ -279,7 +330,7 @@ func bestNode(candidates []map[string]any) map[string]any {
 
 // recipe returns the ingredients of one enchant level. Level 0 lives on the
 // item node itself; enchanted levels live under enchantments.enchantment[].
-func recipe(node map[string]any, enchant int) []ingredient {
+func recipe(node map[string]any, enchant int) []recipebook.Ingredient {
 	var requirements map[string]any
 	if enchant == 0 {
 		requirements = firstMap(asList(node["craftingrequirements"]))
@@ -298,7 +349,7 @@ func recipe(node map[string]any, enchant int) []ingredient {
 		return nil
 	}
 
-	var lines []ingredient
+	var lines []recipebook.Ingredient
 	for _, resource := range asList(requirements["craftresource"]) {
 		name, _ := resource["@uniquename"].(string)
 		count, _ := resource["@count"].(string)
@@ -306,7 +357,7 @@ func recipe(node map[string]any, enchant int) []ingredient {
 		if name == "" || err != nil {
 			continue
 		}
-		lines = append(lines, ingredient{Count: number, ItemID: name})
+		lines = append(lines, recipebook.Ingredient{Count: number, ItemID: name})
 	}
 	return lines
 }

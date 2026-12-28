@@ -5,19 +5,20 @@ import (
 	"encoding/json"
 	"fmt"
 	"strconv"
+
+	"github.com/alayasan/albion-optimizer/web/internal/crafting/recipebook"
 )
 
 //go:embed data/recipes.json
 var recipesJSON []byte
 
 // Ingredient is one material and how many are needed.
-type Ingredient struct {
-	ItemID string `json:"item"`
-	Count  int    `json:"count"`
-}
+type Ingredient = recipebook.Ingredient
 
-// recipes.json and names.json are generated from the ao-bin-dumps exports by
-// data/gen. Point it at both dumps and regenerate after a game patch:
+// recipes.json is a template book generated from the ao-bin-dumps exports by
+// data/gen: one reference recipe per base, with the tier, enchant and count
+// variations derived at lookup time instead of stored. Point the generator at
+// both dumps and regenerate after a game patch:
 //
 //	AODP_FULL=~/ao-bin-dumps/items.json \
 //	AODP_FORMATTED=~/ao-bin-dumps/formatted/items.json \
@@ -25,10 +26,8 @@ type Ingredient struct {
 //
 //go:generate go run ./data/gen
 
-// recipeBook maps base unique name -> tier -> enchant level -> ingredients.
-type recipeBook map[string]map[int]map[int][]Ingredient
-
-var recipes recipeBook
+// recipes maps base unique name -> recipe template.
+var recipes recipebook.Book
 
 func init() {
 	if err := json.Unmarshal(recipesJSON, &recipes); err != nil {
@@ -36,7 +35,7 @@ func init() {
 	}
 }
 
-// ItemID builds the market item id of one tier/enchant variant of a base item.
+// ItemID builds the market item id of one tier and enchant variant of a base item.
 // The base variant has no enchant suffix, enchanted ones use "@1" through "@4".
 func ItemID(baseUniqueName string, tier, enchant int) string {
 	id := fmt.Sprintf("T%d_%s", tier, baseUniqueName)
@@ -47,20 +46,9 @@ func ItemID(baseUniqueName string, tier, enchant int) string {
 }
 
 // Recipe returns the ingredients for one tier and enchant level of a base item.
+// The variant is derived from the template on every call.
 func Recipe(baseUniqueName string, tier, enchant int) ([]Ingredient, bool) {
-	tiers, ok := recipes[baseUniqueName]
-	if !ok {
-		return nil, false
-	}
-	levels, ok := tiers[tier]
-	if !ok {
-		return nil, false
-	}
-	ingredients, ok := levels[enchant]
-	if !ok {
-		return nil, false
-	}
-	return ingredients, true
+	return recipebook.Expand(recipes, baseUniqueName, tier, enchant)
 }
 
 // Tiers and enchants shown in the crafting plan table.
@@ -69,7 +57,7 @@ var (
 	PlanEnchants = []int{0, 1, 2, 3, 4}
 )
 
-// Plan is one row of the crafting table: a tier/enchant variant and the
+// Plan is one row of the crafting table: a tier and enchant variant and the
 // materials its recipe needs.
 type Plan struct {
 	Tier        int
@@ -77,7 +65,7 @@ type Plan struct {
 	Ingredients []Ingredient
 }
 
-// Plans returns every craftable tier/enchant variant of a base item, ordered by
+// Plans returns every craftable tier and enchant variant of a base item, ordered by
 // tier and then enchant. Variants without a recipe are skipped.
 func Plans(baseUniqueName string) []Plan {
 	plans := make([]Plan, 0, len(PlanTiers)*len(PlanEnchants))

@@ -1,0 +1,4 @@
+# Verification scaffolding: instance state and captured proof.
+# Both are regenerable by a re-run; cleanup removes .run/ only.
+.run/
+artifacts/

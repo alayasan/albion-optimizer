@@ -1,6 +1,9 @@
 package crafting
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestRecipeBaseAndEnchanted(t *testing.T) {
 	cases := []struct {
@@ -119,6 +122,48 @@ func TestEveryCraftableItemHasPlans(t *testing.T) {
 		}
 		if len(Plans(item.BaseUniqueName)) == 0 {
 			t.Errorf("%s (%s) has no plans", item.UniqueName, item.BaseUniqueName)
+		}
+	}
+}
+
+func TestDragonslayerRecipeShape(t *testing.T) {
+	// The Dragonslayer set pins the two conventions the recipe book relies on:
+	// refined materials carry the enchant level, the artefact does not, and
+	// neither count moves with tier or enchant.
+	cases := []struct {
+		base       string
+		leather    int
+		artefactID string
+	}{
+		{"ARMOR_LEATHER_DRAGON", 16, "ARTEFACT_ARMOR_LEATHER_DRAGON"},
+		{"HEAD_LEATHER_DRAGON", 8, "ARTEFACT_HEAD_LEATHER_DRAGON"},
+		{"SHOES_LEATHER_DRAGON", 8, "ARTEFACT_SHOES_LEATHER_DRAGON"},
+	}
+	for _, tc := range cases {
+		for tier := 4; tier <= 8; tier++ {
+			for enchant := 0; enchant <= 4; enchant++ {
+				got, ok := Recipe(tc.base, tier, enchant)
+				if !ok {
+					t.Fatalf("Recipe(%s, %d, %d) missing", tc.base, tier, enchant)
+				}
+				material := fmt.Sprintf("T%d_LEATHER", tier)
+				if enchant > 0 {
+					material += fmt.Sprintf("_LEVEL%d", enchant)
+				}
+				want := []Ingredient{
+					{ItemID: material, Count: tc.leather},
+					{ItemID: fmt.Sprintf("T%d_%s", tier, tc.artefactID), Count: 1},
+				}
+				if len(got) != len(want) {
+					t.Fatalf("%s T%d e%d = %+v, want %+v", tc.base, tier, enchant, got, want)
+				}
+				for i := range want {
+					if got[i] != want[i] {
+						t.Errorf("%s T%d e%d ingredient %d = %+v, want %+v",
+							tc.base, tier, enchant, i, got[i], want[i])
+					}
+				}
+			}
 		}
 	}
 }

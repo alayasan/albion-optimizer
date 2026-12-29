@@ -47,7 +47,7 @@ func TestWriteVerifiedJSONReplacesOnlyAfterRoundTrip(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "recipes.json")
 	previous := []byte(`{"OLD": {"slots": []}}`)
-	if err := os.WriteFile(path, previous, 0o644); err != nil {
+	if err := os.WriteFile(path, previous, 0o640); err != nil {
 		t.Fatal(err)
 	}
 
@@ -93,7 +93,34 @@ func TestWriteVerifiedJSONReplacesOnlyAfterRoundTrip(t *testing.T) {
 	if !reflect.DeepEqual(reloaded, book) {
 		t.Errorf("written book = %+v, want %+v", reloaded, book)
 	}
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := info.Mode().Perm(), os.FileMode(0o640); got != want {
+		t.Errorf("written file permissions = %04o, want %04o", got, want)
+	}
 	if names := leftover(t, dir); !reflect.DeepEqual(names, []string{"recipes.json"}) {
 		t.Errorf("successful write left staged files behind: %v", names)
+	}
+}
+
+func TestWriteVerifiedJSONUsesReadablePermissionsForNewFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "recipes.json")
+	want := sampleFull()
+	book, err := recipebook.Encode(want)
+	if err != nil {
+		t.Fatalf("Encode: %v", err)
+	}
+
+	if err := writeVerifiedJSON(path, book, want); err != nil {
+		t.Fatalf("writeVerifiedJSON: %v", err)
+	}
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := info.Mode().Perm(), os.FileMode(0o644); got != want {
+		t.Errorf("new file permissions = %04o, want %04o", got, want)
 	}
 }

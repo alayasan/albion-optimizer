@@ -30,6 +30,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -161,6 +162,13 @@ func writeJSON(path string, value any) error {
 // replaces the previous file. The staged file is removed on every failure
 // path.
 func writeVerifiedJSON(path string, value any, want recipebook.Full) error {
+	mode := os.FileMode(0o644)
+	if info, err := os.Stat(path); err == nil {
+		mode = info.Mode().Perm()
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+
 	staged, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
 	if err != nil {
 		return err
@@ -177,6 +185,9 @@ func writeVerifiedJSON(path string, value any, want recipebook.Full) error {
 	}
 	if err := verifyRoundTrip(stagedPath, want); err != nil {
 		return err
+	}
+	if err := os.Chmod(stagedPath, mode); err != nil {
+		return fmt.Errorf("set permissions on %s: %w", path, err)
 	}
 	return os.Rename(stagedPath, path)
 }

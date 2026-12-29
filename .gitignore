@@ -20,6 +20,9 @@ web/web
 *.test
 *.out
 
+# Generator staging files (gen renames these into place on success)
+web/internal/crafting/data/*.tmp
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

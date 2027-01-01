@@ -20,8 +20,9 @@
 //	names.json    ingredient item id -> EN-US label, sizes collapsed to the
 //	              tiered id (T4_METALBAR_LEVEL4 -> T4_METALBAR)
 //
-// The written recipes file is read back and expanded; every variant must
-// match the book built from the dump or the run fails.
+// The recipes are staged next to recipes.json, read back and expanded;
+// every variant must match the book built from the dump or the run fails
+// and the previous file stays in place.
 //
 // items.json (the curated craftable list) is read, never written: it carries
 // the hand-picked subset of gear the calculator offers.
@@ -29,6 +30,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -91,11 +93,7 @@ func run(fullPath, formattedPath, dir string) error {
 	if err != nil {
 		return fmt.Errorf("encode recipes: %w", err)
 	}
-	recipesPath := filepath.Join(dir, recipesFile)
-	if err := writeJSON(recipesPath, book); err != nil {
-		return err
-	}
-	if err := verifyRoundTrip(recipesPath, recipes); err != nil {
+	if err := writeVerifiedJSON(filepath.Join(dir, recipesFile), book, recipes); err != nil {
 		return err
 	}
 
@@ -158,6 +156,42 @@ func writeJSON(path string, value any) error {
 	return nil
 }
 
+// writeVerifiedJSON stages value in a temporary file beside path, reads the
+// staged bytes back through the round trip against want and renames them
+// onto path only when it passes, so data that fails validation never
+// replaces the previous file. The staged file is removed on every failure
+// path.
+func writeVerifiedJSON(path string, value any, want recipebook.Full) error {
+	mode := os.FileMode(0o644)
+	if info, err := os.Stat(path); err == nil {
+		mode = info.Mode().Perm()
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+
+	staged, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	stagedPath := staged.Name()
+	if err := staged.Close(); err != nil {
+		_ = os.Remove(stagedPath)
+		return err
+	}
+	defer func() { _ = os.Remove(stagedPath) }() // a no-op after the rename
+
+	if err := writeJSON(stagedPath, value); err != nil {
+		return err
+	}
+	if err := verifyRoundTrip(stagedPath, want); err != nil {
+		return err
+	}
+	if err := os.Chmod(stagedPath, mode); err != nil {
+		return fmt.Errorf("set permissions on %s: %w", path, err)
+	}
+	return os.Rename(stagedPath, path)
+}
+
 // readNodes indexes every item node in the XML-shaped dump by unique name.
 // The same unique name appears in several categories, and only one of those
 // nodes carries the crafting requirements, so all candidates are kept.
@@ -216,11 +250,11 @@ func readLabels(path string) (map[string]string, error) {
 	return labels, nil
 }
 
-// verifyRoundTrip re-reads the recipes file just written, expands every
-// variant it claims to describe and compares the result with the book built
-// from the dump, then checks the other direction: nothing the template
-// expands to may be absent from the dump. A derivation rule that drifted
-// from the data fails here instead of quietly pricing the wrong item.
+// verifyRoundTrip re-reads the staged recipes file, expands every variant it
+// claims to describe and compares the result with the book built from the
+// dump, then checks the other direction: nothing the template expands to may
+// be absent from the dump. A derivation rule that drifted from the data
+// fails here instead of quietly pricing the wrong item.
 func verifyRoundTrip(path string, want recipebook.Full) error {
 	var written recipebook.Book
 	if err := readJSON(path, &written); err != nil {

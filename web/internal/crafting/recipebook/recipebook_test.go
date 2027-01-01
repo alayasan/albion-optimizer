@@ -3,6 +3,7 @@ package recipebook
 import (
 	"fmt"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -108,45 +109,96 @@ func TestEncodeExpandRoundTrip(t *testing.T) {
 }
 
 func TestEncodeRejectsWhatCannotBeDerived(t *testing.T) {
+	// Every case spans all five tiers on purpose: the template expands to
+	// all of them, so a partial book is rejected as such and would mask
+	// the rule each case is really about.
+	countMoves := variants(func(tier, enchant int) []Ingredient {
+		count := 8
+		if enchant > MinEnchant {
+			count = 9
+		}
+		return []Ingredient{{ItemID: fmt.Sprintf("T%d_CLOTH", tier), Count: count}}
+	})
+
+	familyMoves := variants(func(tier, enchant int) []Ingredient {
+		if enchant > MinEnchant {
+			return []Ingredient{{ItemID: fmt.Sprintf("T%d_LEATHER_LEVEL%d", tier, enchant), Count: 8}}
+		}
+		return []Ingredient{{ItemID: fmt.Sprintf("T%d_CLOTH", tier), Count: 8}}
+	})
+
+	outOfRange := variants(func(tier, enchant int) []Ingredient {
+		return []Ingredient{{ItemID: fmt.Sprintf("T%d_CLOTH", tier), Count: 8}}
+	})
+	outOfRange[MaxTier+1] = map[int][]Ingredient{
+		MinEnchant: {{ItemID: fmt.Sprintf("T%d_CLOTH", MaxTier+1), Count: 8}},
+	}
+
+	missingTier := variants(func(tier, enchant int) []Ingredient {
+		return []Ingredient{{ItemID: fmt.Sprintf("T%d_CLOTH", tier), Count: 8}}
+	})
+	delete(missingTier, 6)
+
+	tierMoves := variants(func(tier, enchant int) []Ingredient {
+		ingredientTier := tier
+		if enchant > MinEnchant {
+			ingredientTier = tier - 1
+		}
+		return []Ingredient{{ItemID: fmt.Sprintf("T%d_CLOTH", ingredientTier), Count: 8}}
+	})
+
 	cases := []struct {
-		name string
-		book Full
+		name    string
+		book    Full
+		wantErr string
 	}{
 		{
 			// A count that moves with the enchant has nowhere to live: the
 			// template stores one count per tier.
-			name: "count moves with enchant",
-			book: Full{"DRIFT": {
-				4: {
-					0: []Ingredient{{ItemID: "T4_CLOTH", Count: 8}},
-					1: []Ingredient{{ItemID: "T4_CLOTH_LEVEL1", Count: 9}},
-				},
-			}},
+			name:    "count moves with enchant",
+			book:    Full{"DRIFT": countMoves},
+			wantErr: "count",
 		},
 		{
 			// The family is the anchor of every derivation; a variant that
 			// swaps it has no template.
-			name: "family moves between variants",
-			book: Full{"DRIFT": {
-				4: {
-					0: []Ingredient{{ItemID: "T4_CLOTH", Count: 8}},
-					1: []Ingredient{{ItemID: "T4_LEATHER_LEVEL1", Count: 8}},
-				},
-			}},
+			name:    "family moves between variants",
+			book:    Full{"DRIFT": familyMoves},
+			wantErr: "family",
 		},
 		{
 			// The book derives tiers 4-8 only; anything else would expand
 			// into a variant the dump never had.
-			name: "tier outside the range",
-			book: Full{"DRIFT": {
-				9: {0: []Ingredient{{ItemID: "T9_CLOTH", Count: 8}}},
-			}},
+			name:    "tier outside the range",
+			book:    Full{"DRIFT": outOfRange},
+			wantErr: "outside the supported range",
+		},
+		{
+			// The template expands to all five tiers, so a base missing
+			// one would make Encode invent the missing variants.
+			name:    "missing tier",
+			book:    Full{"DRIFT": missingTier},
+			wantErr: "no T6 variant",
+		},
+		{
+			// The template derives the ingredient tier from the enchant-0
+			// variant; a tier that changes only at an enchant would expand
+			// to the wrong item id.
+			name:    "tier moves with enchant",
+			book:    Full{"DRIFT": tierMoves},
+			wantErr: "tier T",
 		},
 	}
 
 	for _, tc := range cases {
-		if _, err := Encode(tc.book); err == nil {
-			t.Errorf("%s: Encode accepted a book it cannot derive", tc.name)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := Encode(tc.book)
+			if err == nil {
+				t.Fatal("Encode accepted a book it cannot derive")
+			}
+			if !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("Encode error %q does not mention %q", err, tc.wantErr)
+			}
+		})
 	}
 }

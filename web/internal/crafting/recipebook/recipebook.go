@@ -117,9 +117,11 @@ func (s Slot) expand(tier, enchant int) Ingredient {
 	return Ingredient{ItemID: item, Count: count}
 }
 
-// Encode compresses a full book into the template form. Every variant is
-// checked against the derivation rules; anything that does not fit returns an
-// error naming the base, slot and variant that broke.
+// Encode compresses a full book into the template form. Every base must
+// carry every tier in range, because Expand derives them all from the
+// template, and every variant is checked against the derivation rules;
+// anything that does not fit returns an error naming the base, slot and
+// variant that broke.
 func Encode(full Full) (Book, error) {
 	bases := make([]string, 0, len(full))
 	for base := range full {
@@ -139,6 +141,14 @@ func Encode(full Full) (Book, error) {
 }
 
 func encodeBase(base string, tiers map[int]map[int][]Ingredient) (Base, error) {
+	// The template expands to every tier in range, so a base that is
+	// missing one would make Expand invent a variant the dump never had.
+	for tier := MinTier; tier <= MaxTier; tier++ {
+		if _, ok := tiers[tier]; !ok {
+			return Base{}, fmt.Errorf("%s: no T%d variant", base, tier)
+		}
+	}
+
 	reference, ok := tiers[MinTier][MinEnchant]
 	if !ok {
 		return Base{}, fmt.Errorf("%s: no T%d enchant %d variant", base, MinTier, MinEnchant)
@@ -257,6 +267,10 @@ func encodeSlot(base string, index int, reference Ingredient, refSlots int, tier
 			if got.count != atZero.count {
 				return Slot{}, fmt.Errorf("%s slot %d: count %d at T%d enchant %d, %d at enchant 0",
 					base, index, got.count, tier, enchant, atZero.count)
+			}
+			if got.tier != atZero.tier {
+				return Slot{}, fmt.Errorf("%s slot %d: tier T%d at T%d enchant %d, T%d at enchant 0",
+					base, index, got.tier, tier, enchant, atZero.tier)
 			}
 		}
 	}
